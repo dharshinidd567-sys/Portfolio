@@ -1,6 +1,8 @@
 // ─── AvatarIllustration.scss ─────────────────────────────────────────────────
 
 // ── Scene wrapper ─────────────────────────────────────────────────────────────
+@use "sass:list";
+
 .avatar-scene {
   position: relative;
   width: 360px;
@@ -60,14 +62,15 @@
 }
 
 // Generate 12 particles with different sizes, positions, colors, durations
+$colors: (#00e5ff, #4f7fff, #7aa3ff, #6e3bff);
+
 @for $i from 1 through 12 {
   $angle:    ($i - 1) * 30deg;
   $dist:     160px + ($i % 3) * 25px;
   $size:     2px + ($i % 4) * 1.5px;
   $dur:      2.5s + ($i % 4) * 0.6s;
   $delay:    -($i * 0.35s);
-  $colors: (#00e5ff, #4f7fff, #7aa3ff, #6e3bff);
-  $color:    nth($colors, ($i % 4) + 1);
+  $color:    list.nth($colors, ($i % 4) + 1);
 
   .particle-#{$i} {
     width: $size; height: $size;
